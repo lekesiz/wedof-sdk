@@ -1,0 +1,1653 @@
+{
+  "metadata": {
+    "base_url": "https://www.wedof.fr",
+    "spec_url": "https://www.wedof.fr/api/doc.json",
+    "total_paths": 140,
+    "total_operations": 189
+  },
+  "groups": [
+    {
+      "name": "activities",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/activities/{entityClass}/{entityId}",
+          "group": "activities",
+          "operation_id": "get_app_api_activity_list",
+          "summary": "Lister les activités d'un dossier de formation ou de certification ou un partenariat ou une proposition",
+          "description": "Récupère l'ensemble des activités liées à un dossier. L'entityId correspond à l'externalId du dossier de formation ou de l'externalId du dossier de certification ou de l'id d'un partenariat ou du code d'une proposition."
+        },
+        {
+          "method": "POST",
+          "path": "/api/activities/{entityClass}/{entityId}",
+          "group": "activities",
+          "operation_id": "post_app_api_activity_create",
+          "summary": "Créer une nouvelle activité",
+          "description": "Créer une nouvelle activité sur un dossier de formation ou de certification ou un partenariat ou une proposition. L'entityId correspond à l'externalId du dossier de formation ou de l'externalId du dossier de certification ou de l'id du partenariat ou du code de la proposition. Via OAuth2, cet appel nécessite le scope 'certificationfolder:write' ou le scope 'proposal:write' ou le scope 'certificationPartner:certifierEdit' ou le scope 'registrationFolder:write'"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/activities/{id}",
+          "group": "activities",
+          "operation_id": "put_app_api_activity_update",
+          "summary": "Mettre à jour une activité",
+          "description": "Mettre à jour une activité sur un dossier de formation ou de certification ou un partenariat ou une proposition."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/activities/{id}",
+          "group": "activities",
+          "operation_id": "delete_app_api_activity_delete",
+          "summary": "Supprimer une activité / tâche",
+          "description": "Supprimer une activité / tâche."
+        },
+        {
+          "method": "POST",
+          "path": "/api/activities/{id}/move",
+          "group": "activities",
+          "operation_id": "post_app_api_activity_move",
+          "summary": "Déplacer une activité/tâche",
+          "description": "Déplacer une activité/tâche vers un dossier de formation ou de certification."
+        }
+      ]
+    },
+    {
+      "name": "attendees",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/attendees/{phoneNumber}",
+          "group": "attendees",
+          "operation_id": "get_byPhoneNumber",
+          "summary": "Récupérer un apprenant",
+          "description": "Récupérer un apprenant par son numéro de téléphone de portable. !! Attention il est possible qu'il existe plus d'un apprenant avec ce numéro de téléphone. Pour obtenir les données de l'apprenant que vous requêtez, préférez le endpoint '/api/attendees/{id}'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/attendees/{email}",
+          "group": "attendees",
+          "operation_id": "get_byEmail",
+          "summary": "Récupérer un apprenant",
+          "description": "Récupérer un apprenant par son email. !! Attention il est possible qu'il existe plus d'un apprenant avec cette adresse email. Pour obtenir les données de l'apprenant que vous requêtez, préférez le endpoint '/api/attendees/{id}'. Si vous ne connaissez pas l'ID, utilisez la méthode liste /api/attendees?query={email}."
+        },
+        {
+          "method": "GET",
+          "path": "/api/attendees/{id}",
+          "group": "attendees",
+          "operation_id": "get_showAttendeeById",
+          "summary": "Récupérer un apprenant",
+          "description": "Récupérer un apprenant par son identifiant unique."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/attendees/{id}",
+          "group": "attendees",
+          "operation_id": "put_app_api_attendee_update",
+          "summary": "Mettre à jour un apprenant",
+          "description": "Mettre à jour un apprenant. Via OAuth2, cet appel nécessite le scope 'attendee:write'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/attendees/{id}",
+          "group": "attendees",
+          "operation_id": "post_app_api_attendee_update",
+          "summary": "Mettre à jour un apprenant",
+          "description": "Mettre à jour un apprenant. Via OAuth2, cet appel nécessite le scope 'attendee:write'"
+        },
+        {
+          "method": "GET",
+          "path": "/api/attendees",
+          "group": "attendees",
+          "operation_id": "get_app_api_attendee_list",
+          "summary": "Lister tous les apprenants pour l'organisme de l'utilisateur courant",
+          "description": "Récupère l'ensemble des apprenants de l'organisme de l'utilisateur connecté."
+        },
+        {
+          "method": "POST",
+          "path": "/api/attendees",
+          "group": "attendees",
+          "operation_id": "post_app_api_attendee_create",
+          "summary": "Créer un nouvel apprenant",
+          "description": "Créer un nouvel apprenant. Via OAuth2, cet appel nécessite le scope 'attendee:write'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/attendees/{entityClass}/{entityId}/updateIdentificationData",
+          "group": "attendees",
+          "operation_id": "post_app_api_attendee_update_1",
+          "summary": "Mettre à jour un apprenant depuis une entité",
+          "description": "Mettre à jour un apprenant. Via OAuth2, cet appel nécessite le scope 'attendee:write'"
+        }
+      ]
+    },
+    {
+      "name": "certificationfolders",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/generateAttendeeMagicLink",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfolder_generateattendeemagiclink",
+          "summary": "Générer un lien de connexion pour le candidat",
+          "description": "Génère un lien magique permettant au candidat de se connecter directement à son espace sur le dossier indiqué. Réservé à l'organisme certificateur propriétaire du dossier. Le lien retourné peut être transmis au candidat par le canal de votre choix."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders/{id}/getExternalId",
+          "group": "certificationfolders",
+          "operation_id": "get_app_api_certificationfolder_getexternalid",
+          "summary": "Récupérer l'externalId d'un dossier de certification.",
+          "description": "Récupérer l'externalId d'un dossier de certification par son id. Via OAuth2, cet appel nécessite le scope 'certificationFolder:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders/{externalId}",
+          "group": "certificationfolders",
+          "operation_id": "get_id-show",
+          "summary": "Récupérer un dossier de certification.",
+          "description": "Récupérer un dossier de certification par son ExternalId. Via OAuth2, cet appel nécessite le scope 'certificationFolder:read'."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/certificationFolders/{externalId}",
+          "group": "certificationfolders",
+          "operation_id": "put_update",
+          "summary": "Mettre à jour un dossier de certification.",
+          "description": "Mettre à jour un dossier de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders",
+          "group": "certificationfolders",
+          "operation_id": "get_list",
+          "summary": "Lister les dossiers de certification selon des critères.",
+          "description": "Récupère l'ensemble des dossiers de certification en fonction du siret (utiliser 'siret=all' pour tous les dossiers) et du certifInfo. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'certificationFolder:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfolder_create",
+          "summary": "Créer un dossier de certification pour un candidat libre",
+          "description": "Créer un nouveau dossier de certification sans formation associée (uniquement pour les candidats libres). S'il y a un dossier de formation, passez pas la synchronisation automatique (CPF, Apprentissage) ou création du dossier de certification avec sa formation (endpoint createWithRegistrationFolder) pour les autres financements. Via OAuth2, cet appel nécessite le scope 'certificationfolder:write'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/createWithRegistrationFolder",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfolder_createfromregistrationfolder",
+          "summary": "Créer un dossier de certification avec sa formation",
+          "description": "Créer un nouveau dossier de certification avec les données de formation, essentiel pour définir les voies d'accès. Cela crée un dossier de formation associé. Ne pas utiliser si un dossier de formation existe déjà par ailleurs. Via OAuth2, cet appel nécessite le scope 'certificationfolder:write'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/updateAsync",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfolder_updateasync_1",
+          "summary": "Modifier le prix d'un lot de dossiers.",
+          "description": "Procéder à la modification du prix de plusieurs dossiers. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/toRegister",
+          "group": "certificationfolders",
+          "operation_id": "toRegister",
+          "summary": "Déclarer que le candidat a été enregistré pour passer l'examen.",
+          "description": "Déclarer que le candidat lié au dossier a été enregistré pour passer l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/refuse",
+          "group": "certificationfolders",
+          "operation_id": "refuse",
+          "summary": "Refuser le dossier de certification du candidat",
+          "description": "Le certificateur déclare ne pas accepter de faire passer l'examen au candidat. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/register",
+          "group": "certificationfolders",
+          "operation_id": "register",
+          "summary": "Déclarer que le candidat a été enregistré pour passer l'examen.",
+          "description": "Déclarer que le candidat lié au dossier a été enregistré pour passer l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/take",
+          "group": "certificationfolders",
+          "operation_id": "take",
+          "summary": "Déclarer que le candidat est prêt à passer l'examen.",
+          "description": "Déclarer que le candidat lié au dossier est prêt à passer l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/control",
+          "group": "certificationfolders",
+          "operation_id": "control",
+          "summary": "Demande la vérification de l'examen du candidat.",
+          "description": "Demande au certificateur de statuer sur le résultat de l'examen du candidat. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/retake",
+          "group": "certificationfolders",
+          "operation_id": "retake",
+          "summary": "Déclarer que le candidat est prêt à repasser l'examen.",
+          "description": "Déclarer que le candidat lié au dossier est prêt à repasser l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/fail",
+          "group": "certificationfolders",
+          "operation_id": "fail",
+          "summary": "Déclarer que le candidat a échoué à l'examen.",
+          "description": "Déclarer que le candidat lié au dossier a échoué à l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/success",
+          "group": "certificationfolders",
+          "operation_id": "success",
+          "summary": "Déclarer que le candidat a réussi l'examen.",
+          "description": "Déclarer que le candidat lié au dossier a réussi l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/abort",
+          "group": "certificationfolders",
+          "operation_id": "abort",
+          "summary": "Déclarer que le candidat abandonne l'examen.",
+          "description": "Déclarer que le candidat lié au dossier a abandonné l'examen de certification. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders/{externalId}/files",
+          "group": "certificationfolders",
+          "operation_id": "get_app_api_certificationfolder_listallcertificationfoldersfile",
+          "summary": "Lister des documents",
+          "description": "La liste retourne les documents attendus et déjà renseignés."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/files",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfolder_uploadfile",
+          "summary": "Ajouter un document",
+          "description": "Ajouter un document a un dossier. Via OAuth2, cet appel nécessite le scope 'certificationFolder:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders/{externalId}/files/{certificationFolderFileId}",
+          "group": "certificationfolders",
+          "operation_id": "get_app_api_certificationfolder_downloadfile",
+          "summary": "Télécharger un document",
+          "description": "Télécharger le document d'un dossier de certification à l'aide de son externalId et de l'id du document."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders/{externalId}/grades/{gradeId}",
+          "group": "certificationfolders",
+          "operation_id": "get_app_api_certificationfoldergrade_show",
+          "summary": "Récupérer une note",
+          "description": "Récupérer une note par l'externalId de la certification et de l'id de la note."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/certificationFolders/{externalId}/grades/{gradeId}",
+          "group": "certificationfolders",
+          "operation_id": "put_app_api_certificationfoldergrade_update",
+          "summary": "Mettre à jour une note",
+          "description": "Mettre à jour une note."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/certificationFolders/{externalId}/grades/{gradeId}",
+          "group": "certificationfolders",
+          "operation_id": "delete_app_api_certificationfoldergrade_delete",
+          "summary": "Supprimer une note",
+          "description": "Supprimer une note."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationFolders/{externalId}/grades",
+          "group": "certificationfolders",
+          "operation_id": "get_app_api_certificationfoldergrade_listbyentity",
+          "summary": "Lister les notes sur un dossier de certification",
+          "description": "Récupére l'ensemble des notes d'un dossier de certification."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/grades",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfoldergrade_create",
+          "summary": "Créer une note",
+          "description": "Créer un nouvelle note lorsque le dossier de certification est à l'état 'Réussi'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationFolders/{externalId}/grades/batchUpdate",
+          "group": "certificationfolders",
+          "operation_id": "post_app_api_certificationfoldergrade_batchupdate",
+          "summary": "Affecter les notes",
+          "description": "Ajouter, modifier ou supprimer un ensemble de notes."
+        }
+      ]
+    },
+    {
+      "name": "certificationpartneraudittemplates",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/certificationPartnerAuditTemplates/{id}",
+          "group": "certificationpartneraudittemplates",
+          "operation_id": "get_app_api_certificationpartneraudittemplate_show",
+          "summary": "Récupérer un modèle d'audit",
+          "description": "Récupérer un modèle d'audit par son id."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/certificationPartnerAuditTemplates/{id}",
+          "group": "certificationpartneraudittemplates",
+          "operation_id": "delete_app_api_certificationpartneraudittemplate_delete",
+          "summary": "Supprimer un modèle d'audit",
+          "description": "Supprimer un modèle d'audit via son id."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certificationPartnerAuditTemplates",
+          "group": "certificationpartneraudittemplates",
+          "operation_id": "get_app_api_certificationpartneraudittemplate_list",
+          "summary": "Lister les modèles d'audit selon le critère certifInfo",
+          "description": "Récupère les modèles d'audit en fonction du certifInfo."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certificationPartnerAuditTemplates/duplicateTemplate/{id}",
+          "group": "certificationpartneraudittemplates",
+          "operation_id": "post_app_api_certificationpartneraudittemplate_duplicate",
+          "summary": "Dupliquer un modèle d'audit",
+          "description": "Dupliquer un modèle d'audit."
+        }
+      ]
+    },
+    {
+      "name": "certifications",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/certifications",
+          "group": "certifications",
+          "operation_id": "get_app_api_certification_list",
+          "summary": "Lister toutes les certifications pour l'organisme de l'utilisateur courant",
+          "description": "Récupère l'ensemble des certifications de l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'certification:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certification_show",
+          "summary": "Récupérer une certification",
+          "description": "Récupérer une certification par son numéro 'Certif Info'. Via OAuth2, cet appel nécessite le scope 'certification:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/certifInfos/{type}{code}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certification_listcertifinfosbytypeandcode",
+          "summary": "Lister les 'certifInfo' correspondant à l'externalId constitué du couple type+code",
+          "description": "Récupère la liste des 'certifInfo' des certifications pour le type et le code données (le plus souvent, un seul certiInfo sera renvoyé, mais dans de rares cas il y en a plusieurs). Via OAuth2, cet appel nécessite le scope 'certification:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{id}/files/{certificationFileId}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certification_downloadfile",
+          "summary": "Télécharger un document",
+          "description": "Télécharger le document d'une certification à l'aide de son id et de l'id du document."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/details",
+          "group": "certifications",
+          "operation_id": "get_app_api_certification_detailsoncertificationpartner",
+          "summary": "Lister toutes les statistiques des partenaires de certification",
+          "description": "Récupère l'ensemble des statistiques des partenaires de certification de l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits/{id}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartneraudit_show",
+          "summary": "Récupérer un audit sur un partenariat via son id",
+          "description": "Récupérer un audit sur un partenariat via son id associé au certifInfo de la certification et du siret du partenaire."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits/{id}",
+          "group": "certifications",
+          "operation_id": "put_app_api_certificationpartneraudit_retryaudit",
+          "summary": "Relancer un audit d'un partenariat de certification",
+          "description": "Relancer l'audit d'un partenariat de certification si il a échoué. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartneraudit_list",
+          "summary": "Lister les audits sur un partenariat",
+          "description": "Récupére l'ensemble des audits d'un partenariat de certification."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartneraudit_create",
+          "summary": "Créer un audit sur un partenariat de certification",
+          "description": "Créer un audit sur un partenariat de certification. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/audits",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartneraudit_createonpartners",
+          "summary": "Générer un audit général sur les partenaires d'une certification",
+          "description": "Générer et clôturer un audit pour chacun des partenariats (actifs) de certification. Il est possible de mettre à jour la conformité du partenaire et suspendre le partenariat en cas de non-conformité. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits/{id}/generateReport",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartneraudit_generatereport",
+          "summary": "Générer le rapport d'audit du partenariat de certification",
+          "description": "Générer le rapport d'audit du partenariat de certification. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits/{id}/complete",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartneraudit_complete",
+          "summary": "Finaliser le rapport d'audit du partenariat de certification",
+          "description": "Finaliser le rapport d'audit du partenariat de certification. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/audits/{id}/files/{idFile}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartneraudit_downloadfile",
+          "summary": "Télécharger le rapport d'audit d'un partenariat de certification",
+          "description": "Télécharger le rapport d'audit du partenaire via l'id de l'audit et de l'id du document."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/audits/{templateId}/report",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartneraudit_exportauditsresults",
+          "summary": "Lister les derniers résultats d'un modèle d'audits sur une certification",
+          "description": "Récupère les derniers résultats d'audits à partir d'un modèle d'audit d'une certification."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartner_show",
+          "summary": "Récupérer un partenariat",
+          "description": "Récupérer un partenariat par le certifInfo de la certification et du siret du partenaire."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}",
+          "group": "certifications",
+          "operation_id": "put_app_api_certificationpartner_update",
+          "summary": "Mettre à jour un partenariat",
+          "description": "Mettre à jour un partenariat."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}",
+          "group": "certifications",
+          "operation_id": "delete_app_api_certificationpartner_delete",
+          "summary": "Supprimer un partenariat",
+          "description": "Supprimer un partenariat à l'état Demande à compléter."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartner_list",
+          "summary": "Lister les partenariats sur une certification",
+          "description": "Récupére l'ensemble des partenariats d'une certification."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/partners/{siret}",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartner_create",
+          "summary": "Créer un partenariat",
+          "description": "Créer un nouveau partenariat."
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/reinitialize",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartner_reinitialize",
+          "summary": "Réinitialiser les données du partenariat dans l'état Demande en traitement(processing)",
+          "description": "Réinitialiser les données du partenariat qui est dans l'état Demande en traitement(processing)."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/details",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartner_details",
+          "summary": "Lister les statistiques d'un partenariat sur une certification",
+          "description": "Récupére les statistiques d'un partenariat d'une certification."
+        },
+        {
+          "method": "GET",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/watchLinks/{id}",
+          "group": "certifications",
+          "operation_id": "get_app_api_certificationpartnerwatchlink_show",
+          "summary": "Récupérer un lien de surveillance pour une offre",
+          "description": "Récupérer un lien de surveillance pour une offre. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/watchLinks/{id}",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartnerwatchlink_update",
+          "summary": "Mettre à jour la surveillance d'une offre de formation d'un partenaire de certification",
+          "description": "Mettre à jour le commentaire et/ou la conformité d'une surveillance pour une offre de formation d'un partenaire de certification. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/watchLinks/{id}",
+          "group": "certifications",
+          "operation_id": "delete_app_api_certificationpartnerwatchlink_delete",
+          "summary": "Supprimer un lien de surveillance pour une offre de formation",
+          "description": "Supprimer un lien de surveillance pour une offre de formation d'un partenaire de certification. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/watchLinks",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartnerwatchlink_create",
+          "summary": "Créer une surveillance pour une offre de formation d'un partenaire de certification",
+          "description": "Créer une surveillance pour une offre de formation d'un partenaire de certification. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/certifications/{certifInfo}/partners/{siret}/watchLinks/{id}/force",
+          "group": "certifications",
+          "operation_id": "post_app_api_certificationpartnerwatchlink_force",
+          "summary": "Forcer la surveillance d'un lien pour une offre de formation",
+          "description": "Forcer la surveillance immédiate d'un lien d'une offre en modifiant son état pour le passer à 'pendingComputation'. Via OAuth2, cet appel nécessite le scope 'certification:read'"
+        }
+      ]
+    },
+    {
+      "name": "evaluations",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/evaluations",
+          "group": "evaluations",
+          "operation_id": "get_app_api_evaluation_list",
+          "summary": "Lister toutes les évaluations pour les actions de formations de l'organisme de l'utilisateur courant. Peut aussi lister les évaluations globales d'un organisme",
+          "description": "Récupère l'ensemble des évaluations liées aux actions de formations de l'organisme de l'utilisateur connecté. Permet aussi d'obtenir les évaluations globales d'un organisme - voir le paramètre 'for'. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'evaluation:read'."
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/invoices",
+          "group": "invoices",
+          "operation_id": "post_app_api_invoice_create",
+          "summary": "Créer une nouvelle facture",
+          "description": "Ajouter une nouvelle facture. L'entityId correspond à l'id du partenariat. Via OAuth2, 'certificationPartner:certifierEdit'"
+        },
+        {
+          "method": "GET",
+          "path": "/api/invoices/{entityClass}/{entityId}",
+          "group": "invoices",
+          "operation_id": "get_app_api_invoice_list",
+          "summary": "Lister les factures d'un partenariat",
+          "description": "Récupère l'ensemble des factures liées à l'id d'un partenariat."
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/{entityClass}/{entityId}",
+          "group": "invoices",
+          "operation_id": "post_app_api_invoice_create_1",
+          "summary": "Créer une nouvelle facture",
+          "description": "Ajouter une nouvelle facture. L'entityId correspond à l'id du partenariat. Via OAuth2, 'certificationPartner:certifierEdit'"
+        },
+        {
+          "method": "GET",
+          "path": "/api/invoices/{id}",
+          "group": "invoices",
+          "operation_id": "get_app_api_invoice_show",
+          "summary": "Récupérer une facture",
+          "description": "Récupérer une facture."
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/{id}",
+          "group": "invoices",
+          "operation_id": "post_app_api_invoice_update",
+          "summary": "Mettre à jour une facture",
+          "description": "Mettre à jour une facture sur un partenariat. L'entityId correspond à l'id du partenariat. Via OAuth2, cet appel nécessite le scope 'certificationPartner:certifierEdit'"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/invoices/{id}",
+          "group": "invoices",
+          "operation_id": "delete_app_api_invoice_delete",
+          "summary": "Supprimer une facture",
+          "description": "Supprimer une facture. Via OAuth2, cet appel nécessite le scope 'certificationPartner:certifierEdit'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/{id}/paid",
+          "group": "invoices",
+          "operation_id": "post_app_api_invoice_paid",
+          "summary": "Marquer une facture comme payée",
+          "description": "Marquer une facture comme payée. Via OAuth2, cet appel nécessite le scope 'certificationPartner:certifierEdit'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/{id}/canceled",
+          "group": "invoices",
+          "operation_id": "post_app_api_invoice_canceled",
+          "summary": "Marquer une facture comme annulée",
+          "description": "Marquer une facture comme annulée. Via OAuth2, cet appel nécessite le scope 'certificationPartner:certifierEdit'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/invoices/{id}/waitingPayment",
+          "group": "invoices",
+          "operation_id": "post_app_api_invoice_waitingpayment",
+          "summary": "Marquer une facture comme en attente de paiement",
+          "description": "Marquer une facture comme en attente de paiement. Via OAuth2, cet appel nécessite le scope 'certificationPartner:certifierEdit'"
+        }
+      ]
+    },
+    {
+      "name": "jurysessionmembers",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/jurySessionMembers/{jurySessionExternalId}",
+          "group": "jurysessionmembers",
+          "operation_id": "get_app_api_jurysessionmember_showforjurysession",
+          "summary": "Récupérer la liste des membres du jury.",
+          "description": "Récupérer la liste des membres du jury par son ExternalId."
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessionMembers",
+          "group": "jurysessionmembers",
+          "operation_id": "post_app_api_jurysessionmember_create",
+          "summary": "Créer un membre du jury et l'associer à une session de jury",
+          "description": "Créer un membre du jury et l'associer à une session de jury"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/jurySessionMembers/{jurySessionMemberExternalId}",
+          "group": "jurysessionmembers",
+          "operation_id": "put_app_api_jurysessionmember_update",
+          "summary": "Mettre à jour un membre du jury sur une session de jury",
+          "description": "Mettre à jour un membre du jury sur une session de jury"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessionMembers/{jurySessionExternalId}/add/{jurySessionMemberExternalId}",
+          "group": "jurysessionmembers",
+          "operation_id": "post_app_api_jurysessionmember_addexistingmember",
+          "summary": "Ajouter un membre du jury existant à une session de jury.",
+          "description": "Ajouter un membre du jury déjà créé à une session de jury."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/jurySessionMembers/{jurySessionExternalId}/{jurySessionMemberExternalId}",
+          "group": "jurysessionmembers",
+          "operation_id": "delete_app_api_jurysessionmember_delete",
+          "summary": "Supprimer un membre du jury sur une session de jury.",
+          "description": "Supprimer un membre du jury sur une session de jury."
+        }
+      ]
+    },
+    {
+      "name": "jurysessions",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/jurySessions/{externalId}",
+          "group": "jurysessions",
+          "operation_id": "get_app_api_jurysession_show",
+          "summary": "Récupérer une session de jury.",
+          "description": "Récupérer une session de jury par son ExternalId."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/jurySessions/{externalId}",
+          "group": "jurysessions",
+          "operation_id": "put_app_api_jurysession_update",
+          "summary": "Mettre à jour une session de jury",
+          "description": "Mettre à jour une session de jury"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/jurySessions/{externalId}",
+          "group": "jurysessions",
+          "operation_id": "delete_app_api_jurysession_delete",
+          "summary": "Supprimer une session de jury",
+          "description": "Supprimer une session de jury via son externalId."
+        },
+        {
+          "method": "GET",
+          "path": "/api/jurySessions",
+          "group": "jurysessions",
+          "operation_id": "get_app_api_jurysession_list",
+          "summary": "Lister les session de jury selon des critères.",
+          "description": "Récupère l'ensemble des session de jury de l'organisme courant. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide."
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessions",
+          "group": "jurysessions",
+          "operation_id": "post_app_api_jurysession_create",
+          "summary": "Créer une session de jury",
+          "description": "Créer une session de jury"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessions/{externalId}/inProgress",
+          "group": "jurysessions",
+          "operation_id": "inProgress",
+          "summary": "Déclarer la session de jury à l'état en cours.",
+          "description": "Déclarer la session de jury à l'état en cours."
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessions/{externalId}/terminated",
+          "group": "jurysessions",
+          "operation_id": "terminated",
+          "summary": "Déclarer la session de jury à l'état terminée.",
+          "description": "Déclarer la session de jury à l'état terminée."
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessions/{externalId}/cancelled",
+          "group": "jurysessions",
+          "operation_id": "cancelled",
+          "summary": "Déclarer la session de jury à l'état annulée.",
+          "description": "Déclarer la session de jury à l'état annulée."
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessions/{externalId}/scheduled",
+          "group": "jurysessions",
+          "operation_id": "scheduled",
+          "summary": "Déclarer la session de jury à l'état programmée.",
+          "description": "Déclarer la session de jury à l'état programmée."
+        },
+        {
+          "method": "GET",
+          "path": "/api/jurySessions/{externalId}/certificationFolders",
+          "group": "jurysessions",
+          "operation_id": "get_app_api_jurysession_getcertificationfolders",
+          "summary": "Récupérer les dossiers de certification associés à la session de jury.",
+          "description": "Récupérer les dossiers de certification associés à la session de jury par son externalId."
+        },
+        {
+          "method": "POST",
+          "path": "/api/jurySessions/{externalId}/certificationFolders/{certificationFolderExternalId}",
+          "group": "jurysessions",
+          "operation_id": "post_app_api_jurysession_addcertificationfolder",
+          "summary": "Associer un dossier de certification à une session de jury.",
+          "description": "Associer un dossier de certification (externalId) à une session de jury (externalId)."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/jurySessions/{externalId}/certificationFolders/{certificationFolderExternalId}",
+          "group": "jurysessions",
+          "operation_id": "delete_app_api_jurysession_removecertificationfolder",
+          "summary": "Supprimer le dossier de certification de la session de jury.",
+          "description": "Supprimer le dossier de certification (externalId) de la session de jury (externalId)."
+        }
+      ]
+    },
+    {
+      "name": "messages",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/messages",
+          "group": "messages",
+          "operation_id": "post_app_application_messagetemplates_message_create",
+          "summary": "Envoyer un message (email ou sms).",
+          "description": "Permet de créer et d'envoyer un message."
+        }
+      ]
+    },
+    {
+      "name": "organisms",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/organisms/me",
+          "group": "organisms",
+          "operation_id": "get_my_organism",
+          "summary": "Récupérer l'organisme courant",
+          "description": "Récupérer l'organisme associé à l'utilisateur courant. Via OAuth2, cet appel nécessite le scope 'user:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/organisms/{siret}",
+          "group": "organisms",
+          "operation_id": "get_organism_show",
+          "summary": "Récupérer un organisme",
+          "description": "Récupérer un organisme par son siret."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/organisms/{siret}",
+          "group": "organisms",
+          "operation_id": "put_organism_update",
+          "summary": "Mettre à jour un organisme",
+          "description": "Mettre à jour un organisme. Via OAuth2, cet appel nécessite le scope 'organism:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/organisms",
+          "group": "organisms",
+          "operation_id": "get_app_api_organism_list",
+          "summary": "Lister les organismes selon des critères",
+          "description": "Récupère l'ensemble des organismes en fonction des critères. Via OAuth2, cet appel nécessite le scope 'organism:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/organisms/{siret}/subcontractors",
+          "group": "organisms",
+          "operation_id": "get_app_api_organism_listsubcontractors",
+          "summary": "Lister les sous-traitants",
+          "description": "Liste paginée des sous-traitants déclarés de l'organisme (SIRET, nom, statut de référencement Mon Compte Formation)."
+        },
+        {
+          "method": "POST",
+          "path": "/api/organisms/{siret}/subcontractors",
+          "group": "organisms",
+          "operation_id": "post_app_api_organism_addsubcontractors",
+          "summary": "Ajouter un ou plusieurs sous-traitants",
+          "description": "Ajoute un sous-traitant par SIRET (`siret`) ou plusieurs (`sirets`, max 100). Un SIRET inconnu de Wedof est créé depuis SIRENE ; le statut de référencement Mon Compte Formation est récupéré si l'organisme courant dispose d'une connexion EDOF active. Les années d'activité (`years`) sont appliquées à tous les SIRET ajoutés ; en l'absence de `years`, l'année courante est utilisée par défaut. Retourne `{ created: [...], errors: { siret: message } }`."
+        },
+        {
+          "method": "GET",
+          "path": "/api/organisms/{siret}/subcontractors/export",
+          "group": "organisms",
+          "operation_id": "get_app_api_organism_exportsubcontractors",
+          "summary": "Exporter les sous-traitants au format CSV",
+          "description": "Exporte les sous-traitants déclarés de l'organisme (SIRET, raison sociale, numéro de déclaration d'activité) au format CSV, conforme au modèle de déclaration EDOF. Le paramètre year restreint l'export aux sous-traitants actifs sur l'année donnée."
+        },
+        {
+          "method": "GET",
+          "path": "/api/organisms/{siret}/subcontractors/{subcontractorSiret}",
+          "group": "organisms",
+          "operation_id": "get_app_api_organism_getsubcontractor",
+          "summary": "Récupérer un sous-traitant",
+          "description": "Retourne un sous-traitant de la liste de l'organisme par son SIRET, ou 404 s'il n'y figure pas."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/organisms/{siret}/subcontractors/{subcontractorSiret}",
+          "group": "organisms",
+          "operation_id": "delete_app_api_organism_removesubcontractor",
+          "summary": "Retirer un sous-traitant",
+          "description": "Retire un sous-traitant de la liste de l'organisme. Impossible tant qu'il a au moins une année d'activité."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/organisms/{siret}/subcontractors/{subcontractorSiret}/years",
+          "group": "organisms",
+          "operation_id": "put_app_api_organism_setsubcontractoryearactive",
+          "summary": "Ajouter ou retirer une année d'activité d'un sous-traitant",
+          "description": "Gère manuellement les années d'activité d'un sous-traitant : `active=true` ajoute l'année, `active=false` la retire."
+        },
+        {
+          "method": "POST",
+          "path": "/api/organisms/{siret}/exportCpfCatalogXml",
+          "group": "organisms",
+          "operation_id": "post_app_api_organism_exportcpfcatalogxml",
+          "summary": "Exporter votre catalogue EDOF au format XML Lhéo",
+          "description": "Exporter votre catalogue EDOF publié actuel au format XML Lhéo. Cette opération est asynchrone et elle peut être longue, surtout si le catalogue est volumineux. Vous recevrez le fichier et un rapport par email et un webhook est levé."
+        },
+        {
+          "method": "POST",
+          "path": "/api/organisms/{siret}/importCpfCatalogXml",
+          "group": "organisms",
+          "operation_id": "post_app_api_organism_importcpfcatalogxml",
+          "summary": "Importer votre catalogue EDOF au format XML Lhéo",
+          "description": "Fournissez un fichier XML au format Lhéo EDOF encodé en ISO-8859-1. Le nom du fichier doit être au format suivant [SIRET]_[nomfichier].xml et [nomfichier] ne doit pas contenir de point. Votre fichier ne doit pas dépasser 100 Mo. Vous recevrez un rapport par email et webhook."
+        },
+        {
+          "method": "GET",
+          "path": "/api/organisms/{siret}/cpfCatalogUploadStatus",
+          "group": "organisms",
+          "operation_id": "get_app_api_organism_cpfcataloguploadstatus",
+          "summary": "Récupérer le statut de l'import du catalogue EDOF",
+          "description": "Récupère le statut et le rapport d'import XML de votre catalogue EDOF"
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/payments/{id}",
+          "group": "payments",
+          "operation_id": "get_app_api_payment_show",
+          "summary": "Récupérer un paiement d'un dossier de formation",
+          "description": "Récupérer un paiement par son ID. Via OAuth2, cet appel nécessite le scope 'payment:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments",
+          "group": "payments",
+          "operation_id": "get_app_api_payment_list",
+          "summary": "Lister tous les paiements de l'organisme de l'utilisateur courant. Peut aussi lister les paiements de manière filtrée",
+          "description": "Récupère l'ensemble des paiements liées à l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'payment:read'."
+        }
+      ]
+    },
+    {
+      "name": "proposals",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/proposals/{id}",
+          "group": "proposals",
+          "operation_id": "get_byId",
+          "summary": "Récupérer une proposition",
+          "description": "Récupérer une proposition par son ID. Via OAuth2, cet appel nécessite le scope 'proposal:read'."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/proposals/{id}",
+          "group": "proposals",
+          "operation_id": "put_updateById",
+          "summary": "Mettre à jour une proposition via son id",
+          "description": "Mettre à jour une proposition."
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals/{id}",
+          "group": "proposals",
+          "operation_id": "post_updateById",
+          "summary": "Mettre à jour une proposition via son id",
+          "description": "Mettre à jour une proposition."
+        },
+        {
+          "method": "GET",
+          "path": "/api/proposals/{code}",
+          "group": "proposals",
+          "operation_id": "get_byCode",
+          "summary": "Récupérer une proposition",
+          "description": "Récupérer une proposition par son ID. Via OAuth2, cet appel nécessite le scope 'proposal:read'."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/proposals/{code}",
+          "group": "proposals",
+          "operation_id": "put_updateByCode",
+          "summary": "Mettre à jour une proposition via son code",
+          "description": "Mettre à jour une proposition."
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals/{code}",
+          "group": "proposals",
+          "operation_id": "post_updateByCode",
+          "summary": "Mettre à jour une proposition via son code",
+          "description": "Mettre à jour une proposition."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/proposals/{code}",
+          "group": "proposals",
+          "operation_id": "delete_app_api_proposal_delete",
+          "summary": "Supprimer une proposition",
+          "description": "Supprimer une proposition via le code. Via OAuth2, cet appel nécessite le scope 'proposal:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/proposals",
+          "group": "proposals",
+          "operation_id": "get_app_api_proposal_list",
+          "summary": "Lister toutes les propositions  pour l'organisme de l'utilisateur courant",
+          "description": "Récupère l'ensemble des propositions de l'organisme de l'utilisateur connecté. Via OAuth2, cet appel nécessite le scope 'proposal:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals",
+          "group": "proposals",
+          "operation_id": "post_app_api_proposal_create",
+          "summary": "Créer une nouvelle proposition",
+          "description": "Créer une nouvelle proposition. Via OAuth2, cet appel nécessite le scope 'proposal:write'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals/{code}/viewed",
+          "group": "proposals",
+          "operation_id": "post_app_api_proposal_viewed",
+          "summary": "Passer à l'état 'lue'",
+          "description": "Passer à l'état 'lue'. Via OAuth2, cet appel nécessite le scope 'proposal:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals/{code}/active",
+          "group": "proposals",
+          "operation_id": "post_app_api_proposal_active",
+          "summary": "Passer à l'état 'active'",
+          "description": "Passer à l'état 'active'. Via OAuth2, cet appel nécessite le scope 'proposal:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals/{code}/refused",
+          "group": "proposals",
+          "operation_id": "post_app_api_proposal_refused",
+          "summary": "Passer à l'état 'refused'",
+          "description": "Passer à l'état 'refused'. Via OAuth2, cet appel nécessite le scope 'proposal:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/proposals/{code}/draft",
+          "group": "proposals",
+          "operation_id": "post_app_api_proposal_draft",
+          "summary": "Passer à l'état 'draft'",
+          "description": "Passer à l'état 'draft'. Via OAuth2, cet appel nécessite le scope 'proposal:write'."
+        }
+      ]
+    },
+    {
+      "name": "registrationfolders",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/generateAttendeeMagicLink",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_generateattendeemagiclink",
+          "summary": "Générer un lien de connexion pour l'apprenant",
+          "description": "Génère un lien magique permettant à l'apprenant de se connecter directement à son espace sur le dossier indiqué. Réservé à l'organisme de formation propriétaire du dossier. Le lien retourné peut être transmis à l'apprenant par le canal de votre choix."
+        },
+        {
+          "method": "GET",
+          "path": "/api/registrationFolders/{externalId}",
+          "group": "registrationfolders",
+          "operation_id": "get_app_api_registrationfolder_show",
+          "summary": "Récupérer un dossier",
+          "description": "Récupérer un dossier par son externalId. Via OAuth2, cet appel nécessite le scope 'registrationfolder:read'."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/registrationFolders/{externalId}",
+          "group": "registrationfolders",
+          "operation_id": "put_app_api_registrationfolder_update",
+          "summary": "Mettre à jour un dossier",
+          "description": "Mettre à jour le contenu du dossier, description, tarif, dates de session... d'un dossier dans l'état 'À traiter'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/registrationFolders/{externalId}",
+          "group": "registrationfolders",
+          "operation_id": "delete_app_api_registrationfolder_delete",
+          "summary": "Supprimer un dossier",
+          "description": "Supprime un dossier de formation si le type le permet et s'il n'a pas de dossier de certification associé."
+        },
+        {
+          "method": "GET",
+          "path": "/api/registrationFolders",
+          "group": "registrationfolders",
+          "operation_id": "get_app_api_registrationfolder_list",
+          "summary": "Lister tous les dossiers  pour l'organisme de l'utilisateur courant",
+          "description": "Récupère l'ensemble des dossiers de l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'registrationfolder:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_create",
+          "summary": "Créer un nouveau dossier hors CPF",
+          "description": "Créer un nouveau dossier. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'"
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/validate",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_validate",
+          "summary": "Passer à l'état 'validé'",
+          "description": "Passer à l'état 'validé' s'il est dans l'état 'À traiter' ou 'validé (en cours d'instruction France Travail)'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/reject",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_reject",
+          "summary": "Passer à l'état 'annulé sans suite'",
+          "description": "Passer à l'état 'annulé sans suite' s'il est dans l'état 'validé'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/attendeeRefuse",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_attendeerefuse",
+          "summary": "Passer à l'état 'refus titulaire'",
+          "description": "Passer à l'état 'refus titulaire' s'il est dans l'état 'validé'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/wait",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_wait",
+          "summary": "Passer à l'état 'validé (en cours d'instruction France Travail)'",
+          "description": "Passer à l'état 'validé (en cours d'instruction France Travail)' s'il est dans l'état 'validé'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/accept",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_accept",
+          "summary": "Passer à l'état 'accepté'",
+          "description": "Passer à l'état 'accepté' s'il est dans l'état 'validé' ou 'validé (en cours d'instruction France Travail)'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/inTraining",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_intraining",
+          "summary": "Passer à l'état 'en formation'.",
+          "description": "Passer à l'état 'en formation' s'il est dans l'état 'accepté'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/terminate",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_terminate",
+          "summary": "Passer à l'état 'sortie de formation'.",
+          "description": "Passer à l'état 'sortie de formation' s'il est dans l'état 'en formation'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'. Attention, dans le cas des dossiers CPF : ce endpoint est là pour des raisons historiques et pour maintenir la compatibilité ascendante avec l'ancien fonctionnement de EDOF ; il est maintenant facultatif, vous pouvez appeler directement le endpoint serviceDone ; si des données sont fournies, elles seront stockées sur le dossier mais ne seront pas envoyées à EDOF."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/serviceDone",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_servicedone",
+          "summary": "Passer à l'état 'service fait déclaré'.",
+          "description": "Passer à l'état 'service fait déclaré' s'il est dans l'état 'sortie de formation' ou dans l'état 'en formation'. Si depuis l'état 'en formation', le passage à l'état intermédiaire 'sortie de formation' se fera automatiquement. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/refuse",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_refuse",
+          "summary": "Passer à l'état 'refusé'.",
+          "description": "Passer à l'état 'refusé' s'il est dans l'état 'À traiter'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/cancel",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_cancel",
+          "summary": "Passer à l'état 'annulé'.",
+          "description": "Passer à l'état 'annulé' s'il est dans l'état 'accepté' ou 'validé'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/attendeeCancel",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_attendeecancel",
+          "summary": "Passer à l'état 'annulé par l'apprenant'.",
+          "description": "Passer à l'état 'annulé par l'apprenant' s'il est dans l'état 'accepté'. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/billing",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_billing",
+          "summary": "Facturer le dossier",
+          "description": "Facture le dossier 'à facturer' ('billingState' à 'toBill'). Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/paid",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_paid",
+          "summary": "Marquer le dossier comme payé (uniquement pour les dossiers hors CPF).",
+          "description": "Marquer le dossier (hors CPF) comme payé. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/registrationFolders/utils/sessionMinDates",
+          "group": "registrationfolders",
+          "operation_id": "get_app_api_registrationfolder_getsessionmindates_1",
+          "summary": "Récupérer les dates minimales de début de session.",
+          "description": "Récupérer les dates minimales de début de session en vue de valider un dossier - règle des 11 jours ouvrés pour l'apprenant pour accepter un dossier."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/refreshAsync",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_refreshasync",
+          "summary": "Demander le rafraichissement d'un ou plusieurs dossiers de formation.",
+          "description": "Demande le rafraichissement d'un ou plusieurs dossiers de formation s'il est dans l'état non final. Via OAuth2, cet appel nécessite le scope 'registrationfolder:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/registrationFolders/{externalId}/files",
+          "group": "registrationfolders",
+          "operation_id": "get_app_api_registrationfolder_listallregistrationfoldersfile",
+          "summary": "Lister des documents",
+          "description": "La liste retourne les documents attendus et déjà renseignés."
+        },
+        {
+          "method": "POST",
+          "path": "/api/registrationFolders/{externalId}/files",
+          "group": "registrationfolders",
+          "operation_id": "post_app_api_registrationfolder_uploadfile",
+          "summary": "Ajouter un document",
+          "description": "Ajouter un document a un dossier. Via OAuth2, cet appel nécessite le scope 'registrationFolder:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/registrationFolders/{externalId}/files/{registrationFolderFileId}",
+          "group": "registrationfolders",
+          "operation_id": "get_app_api_registrationfolder_downloadfile",
+          "summary": "Télécharger un document",
+          "description": "Télécharger le document d'un dossier de formation à l'aide de son externalId et de l'id du document."
+        }
+      ]
+    },
+    {
+      "name": "registrationfoldersreasons",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/registrationFoldersReasons",
+          "group": "registrationfoldersreasons",
+          "operation_id": "get_app_api_registrationfolderreason_list",
+          "summary": "Lister les raisons liées aux actions cancel/refuse/terminate de '/api/registrationFolders'",
+          "description": "Récupère les raisons possible pour le refus d'un dossier, l'annulation d'un dossier ou la fin de formation d'un dossier."
+        }
+      ]
+    },
+    {
+      "name": "sessions",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/sessions/{externalId}",
+          "group": "sessions",
+          "operation_id": "get_app_api_session_show",
+          "summary": "Récupérer une session",
+          "description": "Récupérer une session par son ID. Via OAuth2, cet appel nécessite le scope 'session:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/sessions",
+          "group": "sessions",
+          "operation_id": "get_app_api_session_list",
+          "summary": "Lister toutes les sessions de l'organisme de l'utilisateur courant. Peut aussi lister les actions de formation de manière filtrée",
+          "description": "Récupère l'ensemble des sessions liées à l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'session:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/sessions",
+          "group": "sessions",
+          "operation_id": "post_app_api_session_create",
+          "summary": "Créer une session (BETA)",
+          "description": "Créer une session, dans un premier temps uniquement dans le catalogue interne Wedof. Via OAuth2, cet appel nécessite le scope 'session:write'"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/sessions/{id}",
+          "group": "sessions",
+          "operation_id": "delete_app_api_session_delete",
+          "summary": "Supprimer une session de formation (BETA)",
+          "description": "Supprime une session de formation par son ID, dans un premier temps uniquement dans le catalogue interne Wedof. Via OAuth2, cet appel nécessite le scope 'session:write'."
+        }
+      ]
+    },
+    {
+      "name": "skills",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/skills/{id}",
+          "group": "skills",
+          "operation_id": "get_app_api_skill_show",
+          "summary": "Récupérer une compétence",
+          "description": "Renvoie le détail d'une compétence (bloc de compétences, compétence ou critère) à partir de son identifiant technique."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/skills/{id}",
+          "group": "skills",
+          "operation_id": "put_app_api_skill_update_1",
+          "summary": "Mettre à jour une compétence",
+          "description": "Met à jour une compétence. Un bloc de compétences d'une certification RNCP n'est pas modifiable (hormis son badge)."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/skills/{id}",
+          "group": "skills",
+          "operation_id": "delete_app_api_skill_delete",
+          "summary": "Supprimer une compétence",
+          "description": "Supprime une compétence. La suppression est impossible si la compétence possède des sous-compétences, si des grilles d'évaluation y sont rattachées, ou s'il s'agit d'un bloc de compétences d'une certification RNCP."
+        },
+        {
+          "method": "GET",
+          "path": "/api/skills",
+          "group": "skills",
+          "operation_id": "get_app_api_skill_list",
+          "summary": "Lister les compétences d'une certification",
+          "description": "Renvoie la liste des compétences (blocs de compétences, compétences et critères) d'une certification. Pour une certification RS le tableau contient les compétences ; pour une certification RNCP / interne il contient les blocs de compétences, chacun exposant ses compétences via `individualSkills`."
+        },
+        {
+          "method": "POST",
+          "path": "/api/skills",
+          "group": "skills",
+          "operation_id": "post_app_api_skill_create",
+          "summary": "Créer une compétence",
+          "description": "Ajoute une compétence à une certification dont l'organisme courant est certificateur. Le `type` autorisé et l'obligation d'un `parentSkillId` dépendent du type de certification (RS, RNCP, interne) et du type de la compétence parente."
+        }
+      ]
+    },
+    {
+      "name": "subscriptions",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/subscriptions/me",
+          "group": "subscriptions",
+          "operation_id": "get_subscription_show_me_data_partner",
+          "summary": "Récupérer l'abonnement de l'utilisateur authentifié",
+          "description": "Récupérer les informations de l'abonnement de l'utilisateur courant."
+        }
+      ]
+    },
+    {
+      "name": "surveys",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/surveys/{certificationFolderExternalId}",
+          "group": "surveys",
+          "operation_id": "get_app_api_certificationfoldersurvey_show",
+          "summary": "Récupérer une enquête",
+          "description": "Récupérer une enquête associée à un dossier de certification. L'entityId correspond à l'externalId du dossier de certification."
+        },
+        {
+          "method": "GET",
+          "path": "/api/surveys",
+          "group": "surveys",
+          "operation_id": "get_app_api_certificationfoldersurvey_list",
+          "summary": "Lister les enquêtes selon des critères",
+          "description": "Récupérer l'ensemble des enquêtes de l'organisme de l'utilisateur connecté."
+        }
+      ]
+    },
+    {
+      "name": "trainingactions",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/trainingActions/{externalId}/{dataProvider}",
+          "group": "trainingactions",
+          "operation_id": "get_app_api_trainingaction_show",
+          "summary": "Récupérer une action de formation",
+          "description": "Récupérer une action de formation par son ID. Via OAuth2, cet appel nécessite le scope 'trainingaction:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/trainingActions/{externalId}",
+          "group": "trainingactions",
+          "operation_id": "get_app_api_trainingaction_show_1",
+          "summary": "Récupérer une action de formation",
+          "description": "Récupérer une action de formation par son ID. Via OAuth2, cet appel nécessite le scope 'trainingaction:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/trainingActions",
+          "group": "trainingactions",
+          "operation_id": "get_app_api_trainingaction_list",
+          "summary": "Lister toutes les actions de formation de l'organisme de l'utilisateur courant. Peut aussi lister les actions de formation de manière filtrée",
+          "description": "Récupère l'ensemble des actions de formation liées à l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'trainingaction:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/trainingActions",
+          "group": "trainingactions",
+          "operation_id": "post_app_api_trainingaction_create",
+          "summary": "Créer une action de formation (BETA)",
+          "description": "Créer une action de formation, dans un premier temps uniquement dans le catalogue interne Wedof. Via OAuth2, cet appel nécessite le scope 'trainingAction:write'"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trainingActions/{id}",
+          "group": "trainingactions",
+          "operation_id": "delete_app_api_trainingaction_delete",
+          "summary": "Supprimer une action de formation (BETA)",
+          "description": "Supprime une action de formation par son ID, dans un premier temps uniquement dans le catalogue interne Wedof. Via OAuth2, cet appel nécessite le scope 'trainingAction:write'."
+        }
+      ]
+    },
+    {
+      "name": "trainings",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/trainings/{externalId}/{dataProvider}",
+          "group": "trainings",
+          "operation_id": "get_app_api_training_show",
+          "summary": "Récupérer une formation",
+          "description": "Récupérer une formation par son ID. Via OAuth2, cet appel nécessite le scope 'training:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/trainings/{externalId}",
+          "group": "trainings",
+          "operation_id": "get_app_api_training_show_1",
+          "summary": "Récupérer une formation",
+          "description": "Récupérer une formation par son ID. Via OAuth2, cet appel nécessite le scope 'training:read'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/trainings",
+          "group": "trainings",
+          "operation_id": "get_app_api_training_list",
+          "summary": "Lister toutes les formations de l'organisme de l'utilisateur courant. Peut aussi lister les formations de manière filtrée",
+          "description": "Récupère l'ensemble des formations liées à l'organisme de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'training:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/trainings",
+          "group": "trainings",
+          "operation_id": "post_app_api_training_create",
+          "summary": "Créer une formation (BETA)",
+          "description": "Créer une formation, dans un premier temps uniquement dans le catalogue interne Wedof. Via OAuth2, cet appel nécessite le scope 'training:write'"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/trainings/{id}",
+          "group": "trainings",
+          "operation_id": "delete_app_api_training_delete",
+          "summary": "Supprimer une formation (BETA)",
+          "description": "Supprime une formation par son ID, dans un premier temps uniquement dans le catalogue interne Wedof. Via OAuth2, cet appel nécessite le scope 'training:write'."
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/users/me",
+          "group": "users",
+          "operation_id": "get_app_api_user_me",
+          "summary": "Récupérer l'utilisateur authentifié",
+          "description": "Récupérer le profil de l'utilisateur courant. Via OAuth2, cet appel nécessite le scope 'user:read'."
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/webhooks/{id}/deliveries",
+          "group": "webhooks",
+          "operation_id": "get_app_api_delivery_listbywebhook",
+          "summary": "Récupérer les deliveries d'un Webhook",
+          "description": "Renvoie la liste des deliveries récent du Webhook (les anciens sont supprimés après une certaine période)"
+        },
+        {
+          "method": "POST",
+          "path": "/api/webhooks/{id}/delivery/{idDelivery}/retry",
+          "group": "webhooks",
+          "operation_id": "post_app_api_delivery_retrybywebhook",
+          "summary": "Rejouer un delivery",
+          "description": "Renvoie le delivery à l'adresse du Webhook"
+        },
+        {
+          "method": "GET",
+          "path": "/api/webhooks",
+          "group": "webhooks",
+          "operation_id": "get_app_api_webhook_list",
+          "summary": "Lister tous les webhooks pour l'organisme de l'utilisateur courant",
+          "description": "Récupère l'ensemble des webhooks de l'utilisateur connecté. NOTA : les paramètres sont cumulatifs et deux paramètres incompatibles renverront un résultat vide. Via OAuth2, cet appel nécessite le scope 'webhook:read'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/webhooks",
+          "group": "webhooks",
+          "operation_id": "post_app_api_webhook_create",
+          "summary": "Création d'un webhook",
+          "description": "Crée un nouveau webhook. Via OAuth2, cet appel nécessite le scope 'webhook:write'."
+        },
+        {
+          "method": "GET",
+          "path": "/api/webhooks/{id}",
+          "group": "webhooks",
+          "operation_id": "get_app_api_webhook_show",
+          "summary": "Récupérer un webhook",
+          "description": "Récupérer un webhook par son ID. Via OAuth2, cet appel nécessite le scope 'webhook:read'."
+        },
+        {
+          "method": "PUT",
+          "path": "/api/webhooks/{id}",
+          "group": "webhooks",
+          "operation_id": "put_app_api_webhook_update",
+          "summary": "Mettre à jour un webhook",
+          "description": "Mettre à jour un webhook par son ID. Via OAuth2, cet appel nécessite le scope 'webhook:write'."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/webhooks/{id}",
+          "group": "webhooks",
+          "operation_id": "delete_app_api_webhook_delete",
+          "summary": "Supprimer un webhook",
+          "description": "Supprime un webhook par son ID. Via OAuth2, cet appel nécessite le scope 'webhook:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/webhooks/{id}/disable",
+          "group": "webhooks",
+          "operation_id": "post_app_api_webhook_disable",
+          "summary": "Désactiver un webhook",
+          "description": "Désactiver un webhook par son ID. Via OAuth2, cet appel nécessite le scope 'webhook:write'."
+        },
+        {
+          "method": "POST",
+          "path": "/api/webhooks/{id}/enable",
+          "group": "webhooks",
+          "operation_id": "post_app_api_webhook_enable",
+          "summary": "Activer un webhook",
+          "description": "Active un webhook par son ID. Via OAuth2, cet appel nécessite le scope 'webhook:write'."
+        }
+      ]
+    },
+    {
+      "name": "webhooks_events",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/webhooks-events",
+          "group": "webhooks_events",
+          "operation_id": "get_app_api_webhook_getevents",
+          "summary": "Lister tous les types d'évènements pour le déclenchement des webhooks",
+          "description": "Récupère l'ensemble des types d'évènements registrationFolder, registrationFolderAlert, certificationFolder, registrationFolderBilling, certificationPartner, certification, evaluation, certificationFolderSurvey, organism, workingContract"
+        }
+      ]
+    },
+    {
+      "name": "workingcontracts",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/workingContracts",
+          "group": "workingcontracts",
+          "operation_id": "get_app_api_workingcontract_list",
+          "summary": "Lister les contrats d'apprentissage",
+          "description": "Récupère l'ensemble des contrats d'apprentissage de l'organisme de l'utilisateur connecté."
+        },
+        {
+          "method": "POST",
+          "path": "/api/workingContracts",
+          "group": "workingcontracts",
+          "operation_id": "post_app_api_workingcontract_create",
+          "summary": "BETA : Créer un contrat d'apprentissage",
+          "description": "Créer un nouveau contrat d'apprentissage en brouillon, rattaché à un dossier de formation de type OpcoCfa."
+        },
+        {
+          "method": "GET",
+          "path": "/api/workingContracts/{id}",
+          "group": "workingcontracts",
+          "operation_id": "get_app_api_workingcontract_show",
+          "summary": "Récupérer un contrat d'apprentissage via son id",
+          "description": "Récupérer un contrat d'apprentissage via son id."
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/workingContracts/{id}",
+          "group": "workingcontracts",
+          "operation_id": "delete_app_api_workingcontract_delete",
+          "summary": "BETA : Supprimer un contrat d'apprentissage",
+          "description": "Supprimer un contrat d'apprentissage. Seuls les contrats à l'état 'draft' n'ayant pas été transmis à l'OPCO peuvent être supprimés."
+        },
+        {
+          "method": "GET",
+          "path": "/api/workingContracts/{id}/raw",
+          "group": "workingcontracts",
+          "operation_id": "get_app_api_workingcontract_showraw",
+          "summary": "BETA : Récupérer les données brutes OPCO du contrat d'apprentissage via son id",
+          "description": "BETA : Récupérer les données brutes OPCO du contrat d'apprentissage via son id."
+        },
+        {
+          "method": "POST",
+          "path": "/api/workingContracts/{id}/submit",
+          "group": "workingcontracts",
+          "operation_id": "post_app_api_workingcontract_submit",
+          "summary": "BETA : Soumettre un contrat d'apprentissage à l'OPCO",
+          "description": "Soumet un contrat d'apprentissage en brouillon à l'OPCO. Le contrat doit être à l'état 'draft' et ne pas avoir déjà été transmis. Les données brutes (draftRawData) sont validées avant l'envoi. Utilisez le paramètre 'simulate' pour valider les données sans effectuer la soumission."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Authentication via X-API-KEY header.",
+    "Base URL is https://www.wedof.fr; all API paths start with /api/.",
+    "Pagination uses limit/page query parameters on list endpoints.",
+    "This catalog covers the Wedof / CertiPlace API v0.2.0."
+  ]
+}
